@@ -1,0 +1,23 @@
+Java 7 Features
+
+Java time API  -- 
+Functional interfaces -- Done
+Lambda expressions  -- Done
+Optional -- Done
+Default methods -- Done
+Method reference  -- Done
+Static method references --Done
+Stream API -- Done
+forEach -- Done
+Concurrency API - CompletableFuture ext Future -- Done
+Java io improvements
+Nashorn JavaScript engine -- Done
+Comparable and Comparator -- Done
+Iterable interface in Collection - new methods forEach and spliterator added  -- List ext Collection ext Iterable -- Done
+Base64 encode decode -- 
+Collection API -- Half Done
+Parallel array sorting
+StringJoiner
+Time API --  Done
+null checks of Objects class
+

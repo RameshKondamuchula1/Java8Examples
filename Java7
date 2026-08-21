@@ -1,0 +1,8 @@
+Java 7 Features
+
+1. Multi catch block for single try block
+2. Diamond operator for compiler inference List<String> list = new ArrayList<>();
+3. Under score value in number
+4. Strings in switch case.
+5. Try with resources which were implementing the auto-closable class
+6. New File API (NIO)

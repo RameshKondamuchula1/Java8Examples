@@ -1,0 +1,142 @@
+Sorting Map directly with Comparators.
+-------------------------------------------
+As we know Map is in order, it is a lot of struggle to get it sorted. 
+Now Map interface added default methods which gives you comparators for different styles like comparingByKey, comparingByValue.
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    map.put("B", "b");
+    map.put("Z", "z");
+    List<Map.Entry<String, String>> sortedByKey = map.entrySet().stream().sorted(Map.Entry.comparingByKey())
+        .collect(Collectors.toList());
+    sortedByKey.forEach(System.out::println);
+    
+============================================================
+
+Iterate over map easily with forEach.
+-------------------------------------------
+
+If you observe the above example code, while printing I used the method forEach method. 
+This is very revealing feature so far in Map. We all know how ugly is the old fashioned way of iterating and 
+finally implementers added a default method forEach. Now it is super easy to iterate over map just like List.
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    map.put("B", "b");
+    map.put("Z", "z");
+    map.forEach((k, v) -> System.out.println("Key : " + k + " Value : " + v));
+    
+====================================================================
+
+
+Get rid off ugly if-else condition, use getOrDefault method.
+-------------------------------------------
+Legacy code for checking containsKey got moved to default method getOrDefault. 
+This method returns the value to which the specified key is mapped, otherwise returns the given defaultValue 
+if this map contains no mapping for the key.
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    String val = map.getOrDefault("B", "Nah!");
+    System.out.println(val); // prints Nah!
+    
+=============================================
+Do not override keys accidentally use putIfAbsent
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    map.put("B", "b");
+    map.putIfAbsent("B", "x");
+    System.out.println(map.get("B")); // prints "b"
+================================================
+Replace and Remove utilities.
+New utility default methods have been added now. replaceAll Can replace all the values in a single attempt
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    map.put("B", "b");
+    map.replaceAll((k, v) -> "x"); // values is "x" for all keys.  
+
+
+And replace(K key, V oldValue, V newValue) method replaces the entry for the specified key only if currently mapped to the 
+specified value. In the same way you can use replace, remove methods to check by key and values pairs together.
+
+================================================
+
+operate directly on values.
+Gone are the days when you needed to get the value for specific keys, process it and put them back. 
+Now you can directly modify with help of compute method.
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    map.put("B", "b");
+    map.compute("B", (k, v) -> v.concat(" - new "));
+    System.out.println(map.get("B")); // prints "b - new"
+    
+NOTE: Conditional computes are also available. Look at computeIfPresent, computeIfAbsent methods.
+============================================================================
+
+To merge maps use merge method.
+This is little tricky and more useful when you are combining maps or appending values for duplicated keys.
+
+Map<String, String> map = new HashMap<>();
+    map.put("C", "c");
+    map.put("B", "b");
+    map.merge("B", "NEW", (v1, v2) -> v1 + v2);
+    System.out.println(map.get("B")); // prints bNEW
+
+
+============================================================================
+removeIf() - added to Collection interface 
+default boolean removeIf(Predicate<? super E> filter)
+Removes all of the elements of this collection that satisfy the given predicate. 
+Errors or runtime exceptions thrown during iteration or by the predicate are relayed to the caller.
+
+
+
+
+============================================================================
+
+The Iterator.forEachRemaining Method
+The Iterable.forEach Method
+
+
+Links:
+
+https://hackajob.com/talent/blog/the-benefits-of-the-collection-api-in-java-8-part-1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
